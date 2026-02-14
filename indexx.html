@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Livi 🤍</title>
+
+<!-- Serif font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(135deg, #fff3e6, #ffe6ef);
+  overflow: hidden;
+  color: #5a2a44;
+}
+
+/* Floating hearts & teddies */
+.float {
+  position: absolute;
+  bottom: -30px;
+  animation: floatUp 10s linear forwards;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* Fade animation */
+.fade {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Center */
+.center {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 10px; }
+p { font-size: 1.3rem; }
+
+.disclaimer {
+  min-height: 34px;
+  margin: 18px 0;
+  font-size: 1.05rem;
+}
+
+/* Buttons */
+.buttons {
+  position: relative;
+  width: 300px;
+  height: 140px;
+}
+
+button {
+  padding: 14px 38px;
+  border-radius: 999px;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  position: absolute;
+  font-family: 'Playfair Display', serif;
+  transition: transform 0.3s ease;
+}
+
+button:hover { transform: scale(1.05); }
+
+.yes {
+  background: #ff9ecf;
+  color: white;
+  left: 0; right: 0;
+  margin: auto;
+}
+
+.no {
+  background: white;
+  color: #ff6fa5;
+  top: 80px;
+}
+
+/* Hug page */
+.hug {
+  height: 100vh;
+  background: linear-gradient(135deg, #fff7f0, #ffeef6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hug img {
+  max-width: 80%;
+  border-radius: 22px;
+  margin-bottom: 20px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+/* Final page */
+.final {
+  height: 100vh;
+  background: linear-gradient(135deg, #fff0f6, #fff7dc);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  padding: 20px;
+}
+
+.ring {
+  font-size: 3.5rem;
+  margin-bottom: 10px;
+  animation: ringPulse 2s infinite;
+}
+
+@keyframes ringPulse {
+  50% { transform: scale(1.15); filter: drop-shadow(0 0 10px gold); }
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="center fade" id="page1">
+  <h1>Livi 🤍</h1>
+  <p>Would you like to be my Valentine?</p>
+
+  <div class="disclaimer" id="disc1"></div>
+
+  <div class="buttons">
+    <button class="yes" id="yes1">Yes 💖</button>
+    <button class="no" id="no1">No</button>
+  </div>
+</div>
+
+<script>
+/* Floating hearts + teddies */
+setInterval(() => {
+  const f = document.createElement("div");
+  f.className = "float";
+  f.innerText = Math.random() > 0.5 ? "🧸" : "💗";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.fontSize = "20px";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 10000);
+}, 800);
+
+/* PAGE 1 logic */
+const noBtn = document.getElementById("no1");
+const yesBtn = document.getElementById("yes1");
+const disc = document.getElementById("disc1");
+
+let noCount = 0;
+let run = false;
+
+const msgs = [
+  "Are you sure? 🤍",
+  "Just think once more…",
+  "I’ll wait 🧸"
+];
+
+noBtn.onclick = () => {
+  if (noCount < 3) {
+    disc.innerText = msgs[noCount];
+    noCount++;
+  } else {
+    disc.innerText = "Hehe… try again 🤭";
+    run = true;
+  }
+};
+
+noBtn.onmouseover = noBtn.ontouchstart = () => {
+  if (!run) return;
+  noBtn.style.left = Math.random() * 240 + "px";
+  noBtn.style.top = Math.random() * 120 + "px";
+};
+
+yesBtn.onclick = showHug;
+
+/* PAGE 2 */
+function showHug() {
+  document.body.innerHTML = `
+    <div class="hug fade">
+     <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif">
+
+      <div class="disclaimer" id="hugText"></div>
+      <div class="buttons" id="hugBtns" style="display:none">
+        <button class="yes" id="yes2">Yes 🤍</button>
+        <button class="no" id="no2">No</button>
+      </div>
+    </div>
+  `;
+
+  setTimeout(() => {
+    document.getElementById("hugText").innerHTML =
+      "I feel loved when I'm around you and i just love you…<br><strong>Would you like to be my girlfriend?</strong>";
+    document.getElementById("hugBtns").style.display = "block";
+
+    document.getElementById("yes2").onclick = showFinal;
+    document.getElementById("no2").onclick = () => {
+      document.getElementById("hugText").innerText =
+        "Think Again 😏 You can't refuse 👉🏻👈🏻, Try Again.";
+    };
+  }, 5000);
+}
+
+/* PAGE 3 */
+function showFinal() {
+  document.body.innerHTML = `
+    <div class="final fade">
+      <canvas id="fw"></canvas>
+      <div class="ring">💍</div>
+      <h1>YOU’RE HIS GIRLFRIEND BY ALL MEANS NOW</h1>
+      <p>My favorite person. Always.</p>
+    </div>
+  `;
+  fireworks();
+}
+
+/* Fireworks */
+function fireworks() {
+  const c = document.getElementById("fw");
+  const ctx = c.getContext("2d");
+  c.width = innerWidth;
+  c.height = innerHeight;
+
+  setInterval(() => {
+    ctx.clearRect(0,0,c.width,c.height);
+    for (let i=0;i<26;i++){
+      ctx.beginPath();
+      ctx.arc(Math.random()*c.width, Math.random()*c.height/2, 3, 0, Math.PI*2);
+      ctx.fillStyle = `hsl(${Math.random()*360},100%,70%)`;
+      ctx.fill();
+    }
+  }, 320);
+}
+</script>
+
+</body>
+</html>
